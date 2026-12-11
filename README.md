@@ -27,6 +27,7 @@ Since this is DIY hardware, you won't be able to flash using the standard meshta
 1. First clone the meshtastic repo: `git clone https://github.com/meshtastic/firmware.git && cd firmware`
 2. Next make a new directory for the board variant files and copy them from this repo:
     ```bash
+    cd firmware
     mkdir -p variants/rp2040/diy/picow_olimex_lora915/
     cp ../rp2040_rx_hardware/meshtastic/* variants/rp2040/diy/picow_olimex_lora915/
     ``` 
@@ -47,3 +48,23 @@ Since this is DIY hardware, you won't be able to flash using the standard meshta
 #### Connecting to your new node
 
 There are a variety of ways you connect to your meshtastic node and start talking on a mesh. It is recommended to use the [web client](https://meshtastic.org/docs/software/web-client/) or the [desktop app](https://meshtastic.org/docs/software/android/user/desktop/). You can find a full list of ways to connect to a node [here](https://meshtastic.org/docs/software/).
+
+
+### MeshCore
+
+MeshCore is another open source software suite for distributed communications with LoRa. MeshCore is an excellent alternative to meshtastic. More information about MeshCore can be found [here](https://meshcore.io/)
+
+#### Flashing and Setup
+
+The process for this is very similar to the process for meshtastic:
+ 
+1. clone the repo: `git clone https://github.com/meshcore-dev/MeshCore.git && cd MeshCore`
+2. Make a new directory for the board variant and copy files over from this repo:
+    ```bash
+    cd MeshCore
+    mkdir -p variants/picow_olimex_lora915
+    cp ../rp2040_rx_hardware/Meshcore/* variants/picow_olimex_lora915
+    ```
+3. [Install plaformIO](https://docs.piolabs.com/get-started/install/pip) and [update your udev rules](https://docs.piolabs.com/get-started/install/udev-rules) if you are on Linux.
+4. Put the pico in USB mass storage/bootloader mode by pressing the "BOOTSEL" button while plugging in the USB cable.
+5. Run the build for the firmware variant you want (in this example we'll do companion over USB): `pio run -e PicoW_Olimex915_companion_radio_usb -t upload`
